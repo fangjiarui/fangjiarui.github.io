@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.display_name }} · {{ page.other_name }} — ByteDance Seed</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="https://fangjiarui.github.io{{ page.url }}">
+  <link rel="alternate" hreflang="en" href="https://fangjiarui.github.io/">
+  <link rel="alternate" hreflang="zh" href="https://fangjiarui.github.io/zh/">
+  <meta property="og:title" content="{{ page.display_name }} · ByteDance Seed">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:image" content="https://fangjiarui.github.io/assets/img/jiarui-fang.webp">
+  <meta property="og:url" content="https://fangjiarui.github.io{{ page.url }}">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="/assets/img/jf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <script defer src="/assets/js/stars.js"></script>
+</head>
+<body id="top">
+  {% include home-icons.svg %}
+  {% assign lang = page.lang %}
+  {% assign scholar = "https://scholar.google.com/citations?user=xibpfkQAAAAJ" %}
+  <header>
+    <a class="brand" href="#top"><img src="/assets/img/jf.svg" width="40" height="32" alt="{{ page.display_name }}"></a>
+    <nav>
+      <a href="#projects">{% if lang == "en" %}Projects{% else %}{{ page.projects }}{% endif %}</a>
+      <a href="#research">{{ page.research }}</a>
+      <a href="#background">{% if lang == "en" %}About{% else %}{{ page.background }}{% endif %}</a>
+      {% if lang == "en" %}
+        <a class="switch" href="/zh/" lang="zh" hreflang="zh">中文</a>
+      {% else %}
+        <a class="switch" href="/" lang="en" hreflang="en">EN</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="portrait">
+        <svg class="wave" viewBox="0 0 740 380" aria-hidden="true">
+          <defs>
+            <linearGradient id="fade">
+              <stop stop-color="#426dff" stop-opacity="0"/>
+              <stop offset=".32" stop-color="#426dff" stop-opacity=".58"/>
+              <stop offset=".68" stop-color="#638aff" stop-opacity=".68"/>
+              <stop offset="1" stop-color="#426dff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#fade)" stroke-width=".9">
+            {% for i in (0..32) %}
+              <path d="M0 {{ i | times: 2 | plus: 213 }} C155 {{ i | times: -5 | plus: 365 }} 188 {{ i | times: 9 | plus: 10 }} 361 182 S556 {{ i | times: -9 | plus: 350 }} 740 {{ i | times: 4 | plus: 56 }}"/>
+            {% endfor %}
+          </g>
+        </svg>
+        <div class="crop"><img src="/assets/img/jiarui-fang.webp" alt="{{ page.display_name }}" width="768" height="1148" fetchpriority="high"></div>
+      </div>
+      <div class="intro">
+        <h1 id="name">{{ page.display_name }} <span>{{ page.other_name }}</span></h1>
+        {% if lang == "en" %}
+          <p class="lead">At <a href="https://seed.bytedance.com/en/">ByteDance Seed</a>, I lead R&amp;D for <a href="https://seed.bytedance.com/en/seedance2_5">Seedance MaaS</a>, our video generation service.</p>
+          <p>I build open-source systems for distributed training and inference. I started xDiT to speed up diffusion models and led the development of ColossalAI for large-scale training.</p>
+        {% else %}
+          <p class="lead">我在<a href="https://seed.bytedance.com/zh/">字节跳动 Seed</a> 负责 <a href="https://seed.bytedance.com/zh/seedance2_5">Seedance MaaS</a>（模型即服务）的研发。</p>
+          <p>我专注于视频生成模型的推理加速与大规模部署。我发起了分布式推理项目 xDiT，也曾主导分布式训练框架 ColossalAI 的研发。</p>
+        {% endif %}
+        <div class="links">
+          <a href="mailto:fangjiarui123@gmail.com"><svg aria-hidden="true"><use href="#email"/></svg>{{ page.contact }}</a>
+          <a href="https://github.com/feifeibear"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="{{ scholar }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+          <a href="https://www.zhihu.com/people/feifeibear" lang="zh">知乎</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>{{ page.projects }}</h2>
+      <div class="projects">
+        {% for project in site.data.projects %}
+          <a class="project" href="https://github.com/{{ project.repo }}" data-repo="{{ project.repo }}">
+            <svg class="mark" aria-hidden="true"><use href="#{{ project.icon }}"/></svg>
+            <h3>{{ project.name }}</h3>
+            <span class="stars" hidden><svg aria-hidden="true"><use href="#count"/></svg><span></span></span>
+            <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+            <p>{{ project[lang] }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>{{ page.papers }}</h2>
+      {% for paper in site.data.papers %}
+        <a class="paper" href="{{ paper.url }}" lang="en">
+          <span>{{ paper.venue }} {{ paper.year }}</span>
+          <strong>{{ paper.title }}</strong>
+          <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      {% endfor %}
+    </section>
+
+    <section id="background">
+      <h2>{{ page.background }}</h2>
+      <div class="bio">{{ content }}</div>
+    </section>
+    <aside>
+      {% if lang == "en" %}
+        <p>Interested in working together on AI infrastructure? <a href="mailto:fangjiarui123@gmail.com">fangjiarui123@gmail.com</a></p>
+      {% else %}
+        <p>如果你对 AI 基础设施方向的工作或合作感兴趣，欢迎来信。<a href="mailto:fangjiarui123@gmail.com">fangjiarui123@gmail.com</a></p>
+      {% endif %}
+    </aside>
+  </main>
+  <footer>
+    <span>© {{ site.time | date: '%Y' }} {{ page.display_name }}</span>
+    <a href="#top">{{ page.top }} ↑</a>
+  </footer>
+  <div id="clustrmaps-container">
+    <script async id="clustrmaps" src="https://clustrmaps.com/map_v2.js?cl=ffffff&amp;w=300&amp;t=tt&amp;d=IUauw8ewM48TcdV7vaC71gwnoW5ILE5GvL1ZyMOfBh0&amp;co=2d78ad&amp;cmo=3acc3a&amp;cmn=ff5353&amp;ct=ffffff"></script>
+  </div>
+</body>
+</html>

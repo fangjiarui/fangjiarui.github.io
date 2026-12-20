@@ -1,0 +1,16 @@
+- title: "Seedance 2.0: Advancing Video Generation for World Complexity"
+  venue: arXiv
+  year: 2026
+  url: https://arxiv.org/abs/2604.14148
+- title: "PipeFusion: Patch-level Pipeline Parallelism for Diffusion Transformers Inference"
+  venue: NeurIPS
+  year: 2025
+  url: https://arxiv.org/abs/2405.14430
+- title: "xDiT: an Inference Engine for Diffusion Transformers (DiTs) with Massive Parallelism"
+  venue: arXiv
+  year: 2024
+  url: https://arxiv.org/abs/2411.01738
+- title: "PatrickStar: Parallel Training of Pre-trained Models via Chunk-based Memory Management"
+  venue: arXiv
+  year: 2021
+  url: https://arxiv.org/abs/2108.05818
