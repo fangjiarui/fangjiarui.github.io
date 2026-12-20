@@ -10,7 +10,15 @@
   venue: arXiv
   year: 2024
   url: https://arxiv.org/abs/2411.01738
-- title: "PatrickStar: Parallel Training of Pre-trained Models via Chunk-based Memory Management"
+- title: "USP: A Unified Sequence Parallelism Approach for Long Context Generative AI"
   venue: arXiv
+  year: 2024
+  url: https://arxiv.org/abs/2405.07719
+- title: "Parallel Training of Pre-Trained Models via Chunk-Based Dynamic Memory Management (PatrickStar)"
+  venue: IEEE TPDS
+  year: 2023
+  url: https://doi.org/10.1109/TPDS.2022.3219819
+- title: "TurboTransformers: An Efficient GPU Serving System for Transformer Models"
+  venue: PPoPP
   year: 2021
-  url: https://arxiv.org/abs/2108.05818
+  url: https://doi.org/10.1145/3437801.3441578
