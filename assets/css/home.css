@@ -91,6 +91,9 @@ p { color: var(--body); line-height: 1.65; }
 .links svg { width: 20px; height: 20px; }
 section:not(.hero) { border-top: 1px solid var(--line); padding: 42px 0 54px; }
 h2 { font-size: 30px; letter-spacing: -.018em; font-weight: 650; margin-bottom: 25px; }
+#projects h2, #research h2 { margin-bottom: 10px; }
+.section-intro { margin-bottom: 22px; text-wrap: pretty; }
+html:lang(zh) .intro p, html:lang(zh) .section-intro { text-wrap: balance; }
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .project {
   background: white;
