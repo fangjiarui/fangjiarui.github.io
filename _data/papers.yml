@@ -1,7 +1,3 @@
-- title: "Seedance 2.0: Advancing Video Generation for World Complexity"
-  venue: arXiv
-  year: 2026
-  url: https://arxiv.org/abs/2604.14148
 - title: "PipeFusion: Patch-level Pipeline Parallelism for Diffusion Transformers Inference"
   venue: NeurIPS
   year: 2025
