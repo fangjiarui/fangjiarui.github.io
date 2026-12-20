@@ -24,9 +24,9 @@
   <header>
     <a class="brand" href="#top"><img src="/assets/img/jf.svg" width="40" height="32" alt="{{ page.display_name }}"></a>
     <nav>
-      <a href="#projects">{% if lang == "en" %}Projects{% else %}{{ page.projects }}{% endif %}</a>
+      <a href="#projects">{% if lang == "en" %}Projects{% else %}项目{% endif %}</a>
       <a href="#research">{{ page.research }}</a>
-      <a href="#background">{% if lang == "en" %}About{% else %}{{ page.background }}{% endif %}</a>
+      <a href="#background">{% if lang == "en" %}About{% else %}关于我{% endif %}</a>
       {% if lang == "en" %}
         <a class="switch" href="/zh/" lang="zh" hreflang="zh">中文</a>
       {% else %}
@@ -57,17 +57,17 @@
       <div class="intro">
         <h1 id="name">{{ page.display_name }} <span>{{ page.other_name }}</span></h1>
         {% if lang == "en" %}
-          <p class="lead">At <a href="https://seed.bytedance.com/en/">ByteDance Seed</a>, I lead R&amp;D for <a href="https://seed.bytedance.com/en/seedance2_5">Seedance MaaS</a>, our video generation service.</p>
-          <p>I focus on speeding up inference for video generation models and deploying them at scale.</p>
+          <p class="lead">At <a href="https://seed.bytedance.com/en/">ByteDance Seed</a>, I lead R&amp;D for <a href="https://seed.bytedance.com/en/seedance2_5">Seedance MaaS</a> (Model as a Service).</p>
+          <p>I focus on accelerating inference for video generation models and deploying them at scale.</p>
         {% else %}
-          <p class="lead">我在<a href="https://seed.bytedance.com/zh/">字节跳动 Seed</a> 负责 <a href="https://seed.bytedance.com/zh/seedance2_5">Seedance MaaS</a>（模型即服务）的研发。</p>
+          <p class="lead">我在<a href="https://seed.bytedance.com/zh/">字节跳动 Seed</a> <span>负责</span> <a href="https://seed.bytedance.com/zh/seedance2_5">Seedance MaaS</a><span>（模型即服务）</span><span>的研发。</span></p>
           <p>我专注于视频生成模型的推理加速与大规模部署。</p>
         {% endif %}
         <div class="links">
           <a href="mailto:fangjiarui123@gmail.com"><svg aria-hidden="true"><use href="#email"/></svg>{{ page.contact }}</a>
           <a href="https://github.com/feifeibear"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           <a href="{{ scholar }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
-          <a href="https://www.zhihu.com/people/feifeibear" lang="zh">知乎</a>
+          <a href="https://www.zhihu.com/people/feifeibear">{% if lang == "en" %}Zhihu{% else %}知乎{% endif %}</a>
         </div>
       </div>
     </section>
@@ -109,7 +109,7 @@
     </section>
     <aside>
       {% if lang == "en" %}
-        <p>Interested in working together on AI infrastructure? <a href="mailto:fangjiarui123@gmail.com">fangjiarui123@gmail.com</a></p>
+        <p>If you’re interested in job opportunities or collaborating on AI infrastructure, email me at <a href="mailto:fangjiarui123@gmail.com">fangjiarui123@gmail.com</a></p>
       {% else %}
         <p>如果你对 AI 基础设施方向的工作或合作感兴趣，欢迎来信。<a href="mailto:fangjiarui123@gmail.com">fangjiarui123@gmail.com</a></p>
       {% endif %}

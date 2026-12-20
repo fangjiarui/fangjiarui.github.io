@@ -17,12 +17,12 @@
   stars_date: "2026-12-20"
   repo: Tencent/PatrickStar
   icon: star
-  en: Moves chunks of model data between CPU and GPU memory so larger models fit on fewer GPUs.
+  en: Moves model data in chunks between CPU and GPU memory to train larger models on fewer GPUs.
   zh: 分块管理模型数据，在 CPU 内存和 GPU 显存之间调度，用更少的 GPU 训练更大的模型。
 - name: TurboTransformers
   stars: "1.6K"
   stars_date: "2026-12-20"
   repo: Tencent/TurboTransformers
   icon: bolt
-  en: Speeds up transformer inference with optimized GPU kernels and memory reuse.
+  en: Reduces transformer inference latency by optimizing GPU kernels and reusing GPU memory.
   zh: 通过优化 GPU 算子和复用显存，降低 Transformer 模型的推理延迟。

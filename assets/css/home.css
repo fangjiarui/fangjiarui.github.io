@@ -85,7 +85,8 @@ h1 span { font-size: .37em; font-weight: 400; letter-spacing: .065em; color: var
 p { color: var(--body); line-height: 1.65; }
 .intro p { max-width: 550px; font-size: 18px; }
 .intro .lead { margin: 22px 0 13px; color: var(--ink); font-size: 23px; letter-spacing: -.008em; line-height: 1.48; }
-.lead a { font-weight: 600; white-space: nowrap; }
+.lead a { font-weight: 600; }
+.lead a, .lead span { white-space: nowrap; }
 .links { gap: 28px; margin-top: 18px; font-weight: 550; font-size: 15px; }
 .links a { gap: 8px; }
 .links svg { width: 20px; height: 20px; }
