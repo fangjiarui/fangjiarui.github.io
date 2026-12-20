@@ -1,19 +1,27 @@
 - name: xDiT
+  stars: "2.8K"
+  stars_date: "2026-12-20"
   repo: xdit-project/xDiT
   icon: layers
   en: Runs diffusion transformers across multiple GPUs to speed up image and video generation.
   zh: 通过多 GPU 并行推理，加速扩散 Transformer 的图像和视频生成。
 - name: ColossalAI
+  stars: "41.4K"
+  stars_date: "2026-12-20"
   repo: hpcaitech/ColossalAI
   icon: cube
   en: Combines data, tensor, and pipeline parallelism to train large models across GPU clusters.
   zh: 将数据并行、张量并行和流水线并行结合起来，在 GPU 集群上训练大模型。
 - name: PatrickStar
+  stars: "775"
+  stars_date: "2026-12-20"
   repo: Tencent/PatrickStar
   icon: star
   en: Moves chunks of model data between CPU and GPU memory so larger models fit on fewer GPUs.
   zh: 分块管理模型数据，在 CPU 内存和 GPU 显存之间调度，用更少的 GPU 训练更大的模型。
 - name: TurboTransformers
+  stars: "1.6K"
+  stars_date: "2026-12-20"
   repo: Tencent/TurboTransformers
   icon: bolt
   en: Speeds up transformer inference with optimized GPU kernels and memory reuse.

@@ -79,7 +79,10 @@
           <a class="project" href="https://github.com/{{ project.repo }}" data-repo="{{ project.repo }}">
             <svg class="mark" aria-hidden="true"><use href="#{{ project.icon }}"/></svg>
             <h3>{{ project.name }}</h3>
-            <span class="stars" hidden><svg aria-hidden="true"><use href="#count"/></svg><span></span></span>
+            {% capture star_label %}{{ project.stars }} GitHub stars · {{ project.stars_date }}{% endcapture %}
+            <span class="stars" role="img" title="{{ star_label }}" aria-label="{{ star_label }}">
+              <svg aria-hidden="true"><use href="#count"/></svg><span>{{ project.stars }}</span>
+            </span>
             <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
             <p>{{ project[lang] }}</p>
           </a>

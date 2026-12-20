@@ -1,4 +1,4 @@
-// Keep every project link usable when GitHub is offline or rate-limited.
+// Keep dated counts when GitHub is offline or rate-limited.
 const formatStars = new Intl.NumberFormat("en", {
   notation: "compact",
   maximumFractionDigits: 1
@@ -13,8 +13,8 @@ document.querySelectorAll("[data-repo]").forEach(async (link) => {
     const badge = link.querySelector(".stars");
     badge.querySelector("span").textContent = formatStars.format(count);
     badge.title = count + " GitHub stars";
-    badge.hidden = false;
+    badge.setAttribute("aria-label", badge.title);
   } catch {
-    // Counts are optional.
+    // Keep the static snapshot.
   }
 });

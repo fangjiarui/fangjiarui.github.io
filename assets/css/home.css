@@ -18,7 +18,7 @@ a { color: inherit; text-decoration: none; }
 a:hover, a:focus-visible, p a { color: var(--blue); }
 p a:hover { text-decoration: underline; text-underline-offset: .18em; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
-header, footer, nav, .links, .links a, .project, .stars:not([hidden]) {
+header, footer, nav, .links, .links a, .project, .stars {
   display: flex;
   align-items: center;
 }
