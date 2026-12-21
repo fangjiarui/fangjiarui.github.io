@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="work" viewBox="0 0 24 24">
+    <rect x="2" y="6.5" width="20" height="14" rx="2.5"/>
+    <path d="M8 6.5V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5M2 11q10 4 20 0M12 12v2"/>
+  </symbol>
+  <symbol id="education" viewBox="0 0 24 24">
+    <path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v6"/>
+  </symbol>
   <symbol id="arrow" viewBox="0 0 24 24">
     <path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>

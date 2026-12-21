@@ -24,9 +24,9 @@
   <header>
     <a class="brand" href="#top"><img src="/assets/img/jf.svg" width="40" height="32" alt="{{ page.display_name }}"></a>
     <nav>
+      <a href="#background">{{ page.background }}</a>
       <a href="#projects">{% if lang == "en" %}Projects{% else %}项目{% endif %}</a>
       <a href="#research">{{ page.research }}</a>
-      <a href="#background">{% if lang == "en" %}About{% else %}关于我{% endif %}</a>
       {% if lang == "en" %}
         <a class="switch" href="/zh/" lang="zh" hreflang="zh">中文</a>
       {% else %}
@@ -72,6 +72,23 @@
       </div>
     </section>
 
+    <section id="background" class="bio" aria-label="{{ page.background }}">
+      {% for group in page.history %}
+        <div>
+          <h2><svg aria-hidden="true"><use href="#{{ group.icon }}"/></svg>{{ group.heading }}</h2>
+          <ol>
+            {% for item in group.entries %}
+              <li>
+                <h3>{{ item.name }}{% if item.year %}<span>{{ item.year }}</span>{% endif %}</h3>
+                <p>{{ item.detail }}</p>
+              </li>
+            {% endfor %}
+          </ol>
+          {% if group.note %}<p class="interests">{{ group.note }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </section>
+
     <section id="projects">
       <h2>{{ page.projects }}</h2>
       <p class="section-intro">{{ page.projects_intro }}</p>
@@ -103,10 +120,6 @@
       {% endfor %}
     </section>
 
-    <section id="background">
-      <h2>{{ page.background }}</h2>
-      <div class="bio">{{ content }}</div>
-    </section>
     <aside>
       {% if lang == "en" %}
         <p>If you’re interested in job opportunities or collaborating on AI infrastructure, email me at <a href="mailto:fangjiarui123@gmail.com">fangjiarui123@gmail.com</a></p>
