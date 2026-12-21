@@ -182,9 +182,20 @@ html:lang(zh) .bio p { text-wrap: balance; }
   font-size: 15px;
   color: var(--muted);
 }
-aside { font-size: 17px; }
-aside { border-top: 1px solid var(--line); padding-top: 30px; }
-aside a { display: inline-block; }
+aside { font-size: 17px; border-top: 1px solid var(--line); padding-top: 30px; }
+.address { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 8px; }
+.address a, .address button { color: var(--blue); }
+.address button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.address button:hover { border-color: currentColor; }
+.address a:hover { text-decoration: underline; }
 footer { padding: 32px 0; font-size: 14px; color: var(--muted); }
 #clustrmaps-container { margin: auto; max-width: min(300px,100%); overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {

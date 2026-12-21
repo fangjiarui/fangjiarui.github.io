@@ -16,6 +16,7 @@
   <link rel="icon" href="/assets/img/jf.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/home.css">
   <script defer src="/assets/js/stars.js"></script>
+  <script defer src="/assets/js/contact.js"></script>
 </head>
 <body id="top">
   {% include home-icons.svg %}
@@ -64,7 +65,7 @@
           <p>我专注于视频生成模型的推理加速与大规模部署。</p>
         {% endif %}
         <div class="links">
-          <a href="mailto:fangjiarui123@gmail.com"><svg aria-hidden="true"><use href="#email"/></svg>{{ page.contact }}</a>
+          <a href="#contact"><svg aria-hidden="true"><use href="#email"/></svg>{{ page.contact }}</a>
           <a href="https://github.com/feifeibear"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           <a href="{{ scholar }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
           <a href="https://www.zhihu.com/people/feifeibear">{% if lang == "en" %}Zhihu{% else %}知乎{% endif %}</a>
@@ -80,7 +81,7 @@
             {% for item in group.entries %}
               <li>
                 <h3>{{ item.name }}{% if item.year %}<span>{{ item.year }}</span>{% endif %}</h3>
-                <p>{{ item.detail }}</p>
+                {% if item.detail %}<p>{{ item.detail }}</p>{% endif %}
               </li>
             {% endfor %}
           </ol>
@@ -120,12 +121,18 @@
       {% endfor %}
     </section>
 
-    <aside>
+    <aside id="contact">
       {% if lang == "en" %}
-        <p>If you’re interested in job opportunities or collaborating on AI infrastructure, email me at <a href="mailto:fangjiarui123@gmail.com">fangjiarui123@gmail.com</a></p>
+        <p>Interested in jobs or collaborations in AI infrastructure? Get in touch by email.</p>
       {% else %}
-        <p>如果你对 AI 基础设施方向的工作或合作感兴趣，欢迎来信。<a href="mailto:fangjiarui123@gmail.com">fangjiarui123@gmail.com</a></p>
+        <p>如果你对 AI 基础设施方向的工作或合作感兴趣，欢迎来信。</p>
       {% endif %}
+      <div class="address">
+        <span id="mailbox" aria-live="polite">fang***@gmail.com</span>
+        <button type="button" hidden aria-controls="mailbox" aria-expanded="false"
+          data-show="{% if lang == 'en' %}Show email{% else %}显示邮箱{% endif %}"
+          data-hide="{% if lang == 'en' %}Hide email{% else %}隐藏邮箱{% endif %}"></button>
+      </div>
     </aside>
   </main>
   <footer>
