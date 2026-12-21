@@ -49,6 +49,10 @@ h1 {
 }
 h1 span { font-size: .55em; font-weight: 400; letter-spacing: 0; color: var(--quiet); margin-left: .25em; }
 p { text-wrap: pretty; }
+.background { margin-top: 12px; }
+@media (min-width: 661px) {
+  .background > span { display: block; }
+}
 .lead strong { color: var(--ink); font-weight: 650; }
 .lead [data-nosnippet] { white-space: nowrap; }
 html:lang(zh) p { text-wrap: balance; }
