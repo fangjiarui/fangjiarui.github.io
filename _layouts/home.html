@@ -56,7 +56,11 @@
       </div>
       <div class="intro">
         <h1 id="name">{{ page.display_name }} <span>{{ page.other_name }}</span></h1>
-        <p class="lead">{{ page.description }}</p>
+        {% if lang == "en" %}
+          <p class="lead">I work on inference optimization and large-scale deployment of video generation models <span data-nosnippet>at ByteDance&#160;Seed</span>.</p>
+        {% else %}
+          <p class="lead">我<span data-nosnippet>目前在 ByteDance&#160;Seed 工作，</span>专注于视频生成模型的推理加速与大规模部署。</p>
+        {% endif %}
         <div class="links">
           <a href="#contact"><svg aria-hidden="true"><use href="#email"/></svg>{{ page.contact }}</a>
           <a href="https://github.com/feifeibear"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
