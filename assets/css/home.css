@@ -49,6 +49,7 @@ h1 {
 }
 h1 span { font-size: .55em; font-weight: 400; letter-spacing: 0; color: var(--quiet); margin-left: .25em; }
 p { text-wrap: pretty; }
+.lead strong { color: var(--ink); font-weight: 650; }
 .lead [data-nosnippet] { white-space: nowrap; }
 html:lang(zh) p { text-wrap: balance; }
 main > * + * { margin-top: 24px; scroll-margin-top: 30px; }
@@ -120,7 +121,7 @@ footer::before { flex-basis: 100%; background: linear-gradient(var(--line) 0 0) 
 @media (max-width: 660px) {
   header { padding: 14px 20px; }
   nav { gap: 16px; font-size: 15px; }
-  .brand img { width: 30px; height: 38px; }
+  .brand img { width: 38px; height: 38px; }
   main { padding-top: 28px; }
   h1 { font-size: 32px; margin-bottom: 20px; }
   .paper { grid-template-columns: 1fr; gap: 1px; padding: 8px 0; }

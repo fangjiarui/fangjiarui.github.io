@@ -13,14 +13,14 @@
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:url" content="https://fangjiarui.github.io{{ page.url }}">
   <meta property="og:type" content="profile">
-  <link rel="icon" href="/assets/img/jf.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/rabbit.svg" type="image/svg+xml">
   <script>
     try {
       const theme = localStorage.getItem("theme");
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/css/home.css?v=2">
+  <link rel="stylesheet" href="/assets/css/home.css?v=3">
   <script defer src="/assets/js/home.js"></script>
   <script defer src="/assets/js/stars.js"></script>
   <script defer src="/assets/js/contact.js"></script>
@@ -31,7 +31,7 @@
   {% assign scholar = "https://scholar.google.com/citations?user=xibpfkQAAAAJ" %}
   <canvas id="dots" aria-hidden="true"></canvas>
   <header>
-    <a class="brand" href="#top"><img src="/assets/img/jf.svg?v=2" width="36" height="44" alt="{{ page.display_name }}"></a>
+    <a class="brand" href="#top"><img src="/assets/img/rabbit.svg" width="44" height="44" alt="{{ page.display_name }}"></a>
     <nav>
       <a href="#projects">{{ page.projects }}</a>
       <a href="#research">{{ page.research }}</a>
@@ -52,9 +52,9 @@
     <section class="intro" aria-labelledby="name">
       <h1 id="name">{{ page.display_name }} <span>{{ page.other_name }}</span></h1>
       {% if lang == "en" %}
-        <p class="lead">Hi, I’m Jiarui. I work on inference optimization and large-scale deployment of video generation models <span data-nosnippet>at ByteDance&#160;Seed</span>.</p>
+        <p class="lead">I work on <strong>Seedance</strong> <span data-nosnippet>at ByteDance&#160;Seed</span>, focusing on faster inference and large-scale deployment for video generation.</p>
       {% else %}
-        <p class="lead">你好，我是方佳瑞。我<span data-nosnippet>目前在 ByteDance&#160;Seed 工作，</span>专注于视频生成模型的推理加速与大规模部署。</p>
+        <p class="lead">我<span data-nosnippet>目前在 ByteDance&#160;Seed</span> 做 <strong>Seedance</strong>，专注于视频生成模型的推理加速与大规模部署。</p>
       {% endif %}
     </section>
 
