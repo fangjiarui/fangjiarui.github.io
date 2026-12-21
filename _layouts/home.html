@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>{{ page.display_name }} · {{ page.other_name }}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="https://fangjiarui.github.io{{ page.url }}">
@@ -10,11 +11,17 @@
   <link rel="alternate" hreflang="zh" href="https://fangjiarui.github.io/zh/">
   <meta property="og:title" content="{{ page.display_name }} · {{ page.other_name }}">
   <meta property="og:description" content="{{ page.description | escape }}">
-  <meta property="og:image" content="https://fangjiarui.github.io/assets/img/jiarui-fang.webp">
   <meta property="og:url" content="https://fangjiarui.github.io{{ page.url }}">
   <meta property="og:type" content="profile">
-  <link rel="icon" href="/assets/img/jf.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/home.css">
+  <link rel="icon" href="/assets/img/jf.svg?v=2" type="image/svg+xml">
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/css/home.css?v=2">
+  <script defer src="/assets/js/home.js"></script>
   <script defer src="/assets/js/stars.js"></script>
   <script defer src="/assets/js/contact.js"></script>
 </head>
@@ -22,91 +29,86 @@
   {% include home-icons.svg %}
   {% assign lang = page.lang %}
   {% assign scholar = "https://scholar.google.com/citations?user=xibpfkQAAAAJ" %}
+  <canvas id="dots" aria-hidden="true"></canvas>
   <header>
-    <a class="brand" href="#top"><img src="/assets/img/jf.svg" width="40" height="32" alt="{{ page.display_name }}"></a>
+    <a class="brand" href="#top"><img src="/assets/img/jf.svg?v=2" width="36" height="44" alt="{{ page.display_name }}"></a>
     <nav>
-      <a href="#projects">{% if lang == "en" %}Projects{% else %}项目{% endif %}</a>
+      <a href="#projects">{{ page.projects }}</a>
       <a href="#research">{{ page.research }}</a>
+      <a class="icon" href="#contact" aria-label="{{ page.contact }}" title="{{ page.contact }}"><svg aria-hidden="true"><use href="#email"/></svg></a>
+      <a class="icon secondary" href="{{ scholar }}" aria-label="Google Scholar" title="Google Scholar"><svg aria-hidden="true"><use href="#scholar"/></svg></a>
+      <a class="icon secondary" href="https://github.com/feifeibear" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
       {% if lang == "en" %}
         <a class="switch" href="/zh/" lang="zh" hreflang="zh">中文</a>
       {% else %}
         <a class="switch" href="/" lang="en" hreflang="en">EN</a>
       {% endif %}
+      <button class="icon" id="theme" hidden aria-label="{{ page.theme }}" title="{{ page.theme }}">
+        <svg aria-hidden="true"><use href="#sun"/></svg>
+      </button>
     </nav>
   </header>
   <main>
-    <section class="hero" aria-labelledby="name">
-      <div class="portrait">
-        <svg class="wave" viewBox="0 0 740 380" aria-hidden="true">
-          <defs>
-            <linearGradient id="fade">
-              <stop stop-color="#426dff" stop-opacity="0"/>
-              <stop offset=".32" stop-color="#426dff" stop-opacity=".58"/>
-              <stop offset=".68" stop-color="#638aff" stop-opacity=".68"/>
-              <stop offset="1" stop-color="#426dff" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <g fill="none" stroke="url(#fade)" stroke-width=".9">
-            {% for i in (0..32) %}
-              <path d="M0 {{ i | times: 2 | plus: 213 }} C155 {{ i | times: -5 | plus: 365 }} 188 {{ i | times: 9 | plus: 10 }} 361 182 S556 {{ i | times: -9 | plus: 350 }} 740 {{ i | times: 4 | plus: 56 }}"/>
-            {% endfor %}
-          </g>
-        </svg>
-        <div class="crop"><img src="/assets/img/jiarui-fang.webp" alt="{{ page.display_name }}" width="768" height="1148" fetchpriority="high"></div>
-      </div>
-      <div class="intro">
-        <h1 id="name">{{ page.display_name }} <span>{{ page.other_name }}</span></h1>
-        {% if lang == "en" %}
-          <p class="lead">I work on inference optimization and large-scale deployment of video generation models <span data-nosnippet>at ByteDance&#160;Seed</span>.</p>
-        {% else %}
-          <p class="lead">我<span data-nosnippet>目前在 ByteDance&#160;Seed 工作，</span>专注于视频生成模型的推理加速与大规模部署。</p>
-        {% endif %}
-        <div class="links">
-          <a href="#contact"><svg aria-hidden="true"><use href="#email"/></svg>{{ page.contact }}</a>
-          <a href="https://github.com/feifeibear"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
-          <a href="{{ scholar }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
-          <a href="https://www.zhihu.com/people/feifeibear">{% if lang == "en" %}Zhihu{% else %}知乎{% endif %}</a>
-        </div>
-      </div>
+    <section class="intro" aria-labelledby="name">
+      <h1 id="name">{{ page.display_name }} <span>{{ page.other_name }}</span></h1>
+      {% if lang == "en" %}
+        <p class="lead">Hi, I’m Jiarui. I work on inference optimization and large-scale deployment of video generation models <span data-nosnippet>at ByteDance&#160;Seed</span>.</p>
+      {% else %}
+        <p class="lead">你好，我是方佳瑞。我<span data-nosnippet>目前在 ByteDance&#160;Seed 工作，</span>专注于视频生成模型的推理加速与大规模部署。</p>
+      {% endif %}
     </section>
 
-    <section id="projects">
-      <h2>{{ page.projects }}</h2>
+    <section id="projects" aria-label="{{ page.projects }}">
       <p class="section-intro">{{ page.projects_intro }}</p>
-      <div class="projects">
+      {% assign categories = "inference,training" | split: "," %}
+      {% for category in categories %}
+        <div class="project-row">
+          <span class="category">{{ page[category] }}</span>
+          {% assign projects = site.data.projects | where: "category", category %}
+          {% for project in projects %}
+            <a class="project" href="https://github.com/{{ project.repo }}" data-repo="{{ project.repo }}" aria-describedby="desc-{{ project.icon }}">
+              <svg class="mark" aria-hidden="true"><use href="#{{ project.icon }}"/></svg>
+              {{ project.name }}
+              {% capture star_label %}{{ project.stars }} GitHub stars · {{ project.stars_date }}{% endcapture %}
+              <span class="stars" role="img" title="{{ star_label }}" aria-label="{{ star_label }}">
+                <svg aria-hidden="true"><use href="#count"/></svg><span>{{ project.stars }}</span>
+              </span>
+              <span class="detail" role="tooltip" id="desc-{{ project.icon }}">{{ project[lang] }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <details>
+        <summary>{% if lang == "en" %}Project details{% else %}项目简介{% endif %}</summary>
         {% for project in site.data.projects %}
-          <a class="project" href="https://github.com/{{ project.repo }}" data-repo="{{ project.repo }}">
-            <svg class="mark" aria-hidden="true"><use href="#{{ project.icon }}"/></svg>
-            <h3>{{ project.name }}</h3>
-            {% capture star_label %}{{ project.stars }} GitHub stars · {{ project.stars_date }}{% endcapture %}
-            <span class="stars" role="img" title="{{ star_label }}" aria-label="{{ star_label }}">
-              <svg aria-hidden="true"><use href="#count"/></svg><span>{{ project.stars }}</span>
-            </span>
-            <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
-            <p>{{ project[lang] }}</p>
-          </a>
+          <p><b>{{ project.name }}</b> · {{ project[lang] }}</p>
         {% endfor %}
-      </div>
+      </details>
     </section>
 
-    <section id="research">
-      <h2>{{ page.papers }}</h2>
+    <section id="research" aria-label="{{ page.papers }}">
       <p class="section-intro">{{ page.papers_intro }}</p>
-      {% for paper in site.data.papers %}
-        <a class="paper" href="{{ paper.url }}" lang="en">
-          <span>{{ paper.venue }} {{ paper.year }}</span>
-          <strong>{{ paper.title }}</strong>
-          <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-      {% endfor %}
+      <ul>
+        {% for paper in site.data.papers %}
+          <li>
+            <a class="paper" href="{{ paper.url }}" lang="en">
+              <span>{{ paper.venue }} {{ paper.year }}</span>
+              {% assign name = paper.title | split: ": " | first %}
+              <strong><em>{{ name }}</em>{{ paper.title | remove_first: name }}</strong>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
     </section>
 
     <aside id="contact">
-      {% if lang == "en" %}
-        <p>Interested in jobs or collaborations in AI infrastructure? Get in touch by email.</p>
-      {% else %}
-        <p>如果你对 AI 基础设施方向的工作或合作感兴趣，欢迎来信。</p>
-      {% endif %}
+      <p>{{ page.social }}</p>
+      <div class="links">
+        <a href="https://github.com/feifeibear"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        <a href="{{ scholar }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+        <a href="https://www.zhihu.com/people/feifeibear"><svg aria-hidden="true"><use href="#zhihu"/></svg>{% if lang == "en" %}Zhihu{% else %}知乎{% endif %}</a>
+      </div>
+      <p>{% if lang == "en" %}Interested in jobs or collaborations in AI infrastructure? Get in touch by email.{% else %}如果你对 AI 基础设施方向的工作或合作感兴趣，欢迎来信。{% endif %}</p>
       <div class="address">
         <span id="mailbox" aria-live="polite">fang***@gmail.com</span>
         <button type="button" hidden aria-controls="mailbox" aria-expanded="false"

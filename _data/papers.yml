@@ -10,7 +10,7 @@
   venue: arXiv
   year: 2024
   url: https://arxiv.org/abs/2405.07719
-- title: "Parallel Training of Pre-Trained Models via Chunk-Based Dynamic Memory Management (PatrickStar)"
+- title: "PatrickStar: Parallel Training of Pre-Trained Models via Chunk-Based Dynamic Memory Management"
   venue: IEEE TPDS
   year: 2023
   url: https://doi.org/10.1109/TPDS.2022.3219819
