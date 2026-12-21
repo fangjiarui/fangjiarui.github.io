@@ -83,10 +83,7 @@ h1 span { font-size: .37em; font-weight: 400; letter-spacing: .065em; color: var
 :lang(zh) h1 { letter-spacing: .015em; }
 :lang(zh) h1 span { letter-spacing: -.012em; }
 p { color: var(--body); line-height: 1.65; }
-.intro p { max-width: 550px; font-size: 18px; }
-.intro .lead { margin: 22px 0 13px; color: var(--ink); font-size: 23px; letter-spacing: -.008em; line-height: 1.48; }
-.lead a { font-weight: 600; }
-.lead a, .lead span { white-space: nowrap; }
+.intro .lead { max-width: 510px; margin-top: 22px; text-wrap: pretty; color: var(--body); font-size: 23px; letter-spacing: -.008em; line-height: 1.48; }
 .links { gap: 28px; margin-top: 18px; font-weight: 550; font-size: 15px; }
 .links a { gap: 8px; }
 .links svg { width: 20px; height: 20px; }
@@ -118,70 +115,6 @@ a:hover .arrow { color: var(--blue); transform: translate(2px,-2px); }
 .paper span { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .paper strong { font-size: 17px; font-weight: 500; line-height: 1.5; }
 .paper .arrow { align-self: center; }
-.bio {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(40px, 6vw, 84px);
-}
-.bio h2 { display: flex; gap: 12px; align-items: center; font-size: 26px; }
-.bio h2 svg {
-  width: 26px;
-  height: 26px;
-  stroke: var(--blue);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-}
-.bio ol { padding: 0; margin: 0; list-style: none; }
-.bio li { position: relative; padding-left: 38px; }
-.bio li:not(:last-child) { padding-bottom: 22px; }
-.bio li::before {
-  content: "";
-  position: absolute;
-  left: 9px;
-  top: .52em;
-  width: 8px;
-  height: 8px;
-  background: #6084e7;
-  border-radius: 50%;
-}
-.bio li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: calc(.52em + 12px);
-  left: 12px;
-  bottom: 0;
-  width: 2px;
-  background: #e3eafa;
-}
-.bio h3 {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 18px;
-  line-height: 1.4;
-  letter-spacing: -.006em;
-  text-wrap: balance;
-}
-.bio h3 span {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--muted);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.bio p { margin-top: 5px; line-height: 1.6; text-wrap: pretty; }
-html:lang(zh) .bio a { white-space: nowrap; }
-html:lang(zh) .bio p { text-wrap: balance; }
-.bio .interests {
-  margin: 25px 0 0 38px;
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-  font-size: 15px;
-  color: var(--muted);
-}
 aside { font-size: 17px; border-top: 1px solid var(--line); padding-top: 30px; }
 .address { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 8px; }
 .address a, .address button { color: var(--blue); }
@@ -206,7 +139,7 @@ footer { padding: 32px 0; font-size: 14px; color: var(--muted); }
   .hero { padding-block: 44px; }
   .wave { mask-image: linear-gradient(to right, transparent 22%, black 32%); }
   .intro .lead { font-size: 21px; }
-  .intro p, .bio, aside { font-size: 16px; }
+  aside { font-size: 16px; }
   .links { gap: 16px; font-size: 14px; }
   .project { padding: 20px; column-gap: 9px; }
   h3 { font-size: 19px; }
@@ -235,23 +168,13 @@ footer { padding: 32px 0; font-size: 14px; color: var(--muted); }
   .wave { width: 260%; }
   h1 { font-size: clamp(32px, 9.4vw, 50px); gap: 7px; flex-direction: column; grid-area: 1 / 1; }
   h1 span { font-size: .48em; }
-  .intro .lead { font-size: 19px; margin: 0 0 -8px; }
+  .intro .lead { font-size: 19px; margin-top: 0; }
   .links { justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 14px; margin-top: -8px; }
   .links a { gap: 5px; }
   .links svg { width: 17px; height: 17px; }
   .projects { grid-template-columns: 1fr; gap: 14px; }
   h2 { font-size: 25px; margin-bottom: 20px; }
   section:not(.hero) { padding: 32px 0 38px; }
-  .bio { grid-template-columns: 1fr; gap: 32px; }
-  .bio h2 { font-size: 23px; gap: 9px; }
-  .bio h2 svg { width: 22px; height: 22px; }
-  .bio h3 { font-size: 17px; }
-  .bio li { padding-left: 30px; }
-  .bio li::before { left: 7px; }
-  .bio li:not(:last-child)::after { left: 10px; }
-  .bio .interests { margin-left: 30px; }
-  .bio p { font-size: 15px; }
-  html:lang(zh) .intro .lead { text-wrap: pretty; }
   .paper { grid-template-columns: 1fr auto; gap: 6px 12px; }
   .paper:first-of-type { padding-top: 0; }
   .paper span { grid-column: 1 / -1; font-size: 14px; }

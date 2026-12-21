@@ -1,3 +1,8 @@
 .DS_Store
 */.DS_Store
 _site
+
+# Personal documents and legacy draft are kept locally only.
+/assets/pdf/CV-jiarui-fang.pdf
+/assets/pdf/fangjiarui_phd_thesis.pdf
+/@

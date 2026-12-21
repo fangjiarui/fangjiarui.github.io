@@ -1,0 +1,7 @@
+# Keep private local copies out of Jekyll builds as well as Git.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - "@"
+  - assets/pdf/CV-jiarui-fang.pdf
+  - assets/pdf/fangjiarui_phd_thesis.pdf
