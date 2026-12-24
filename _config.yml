@@ -1,3 +1,4 @@
+url: "https://fangjiarui.github.io"
 # Keep private local copies out of Jekyll builds as well as Git.
 exclude:
   - Gemfile

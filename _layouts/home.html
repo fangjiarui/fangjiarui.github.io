@@ -1,18 +1,25 @@
 <!doctype html>
 <html lang="{{ page.lang }}">
 <head>
+  {% assign lang = page.lang %}
+  {% assign profile = site.data.profile %}
+  {% assign root = "/" | absolute_url %}
+  {% assign canonical = page.url | absolute_url %}
+  {% capture heading %}{{ page.display_name }} · {{ page.other_name }} | {{ page.headline }}{% endcapture %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>{{ page.display_name }} · {{ page.other_name }}</title>
+  <title>{{ heading | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
-  <link rel="canonical" href="https://fangjiarui.github.io{{ page.url }}">
-  <link rel="alternate" hreflang="en" href="https://fangjiarui.github.io/">
-  <link rel="alternate" hreflang="zh" href="https://fangjiarui.github.io/zh/">
-  <meta property="og:title" content="{{ page.display_name }} · {{ page.other_name }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" hreflang="en" href="{{ root }}">
+  <link rel="alternate" hreflang="zh" href="{{ root }}zh/">
+  <link rel="alternate" hreflang="x-default" href="{{ root }}">
+  <meta property="og:title" content="{{ heading | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
-  <meta property="og:url" content="https://fangjiarui.github.io{{ page.url }}">
+  <meta property="og:url" content="{{ canonical }}">
   <meta property="og:type" content="profile">
+  {% include profile-schema.html %}
   <link rel="icon" href="/assets/img/rabbit.svg" type="image/svg+xml">
   <script>
     try {
@@ -20,15 +27,13 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/css/home.css?v=4">
+  <link rel="stylesheet" href="/assets/css/home.css?v=5">
   <script defer src="/assets/js/home.js"></script>
   <script defer src="/assets/js/stars.js"></script>
   <script defer src="/assets/js/contact.js"></script>
 </head>
 <body id="top">
   {% include home-icons.svg %}
-  {% assign lang = page.lang %}
-  {% assign scholar = "https://scholar.google.com/citations?user=xibpfkQAAAAJ" %}
   <canvas id="dots" aria-hidden="true"></canvas>
   <header>
     <a class="brand" href="#top"><img src="/assets/img/rabbit.svg" width="44" height="44" alt="{{ page.display_name }}"></a>
@@ -36,8 +41,8 @@
       <a href="#projects">{{ page.projects }}</a>
       <a href="#research">{{ page.research }}</a>
       <a class="icon" href="#contact" aria-label="{{ page.contact }}" title="{{ page.contact }}"><svg aria-hidden="true"><use href="#email"/></svg></a>
-      <a class="icon secondary" href="{{ scholar }}" aria-label="Google Scholar" title="Google Scholar"><svg aria-hidden="true"><use href="#scholar"/></svg></a>
-      <a class="icon secondary" href="https://github.com/feifeibear" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+      <a class="icon secondary" href="{{ profile.scholar }}" aria-label="Google Scholar" title="Google Scholar"><svg aria-hidden="true"><use href="#scholar"/></svg></a>
+      <a class="icon secondary" href="{{ profile.github }}" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
       {% if lang == "en" %}
         <a class="switch" href="/zh/" lang="zh" hreflang="zh">中文</a>
       {% else %}
@@ -52,16 +57,23 @@
     <section class="intro" aria-labelledby="name">
       <h1 id="name">{{ page.display_name }} <span>{{ page.other_name }}</span></h1>
       {% if lang == "en" %}
-        <p class="lead">I work on <strong>Seedance</strong> <span data-nosnippet>at ByteDance&#160;Seed</span>, focusing on faster inference and large-scale deployment for video generation.</p>
-        <p class="background"><span data-nosnippet>I was a Principal Engineer at Tencent. I also spent over a year as a partner and CTO at a startup, playing a key role in getting it off the ground.</span> I got into large-model infrastructure research relatively early, in 2021. <span data-nosnippet>I earned my PhD in computer science at Tsinghua University.</span></p>
+        <p class="lead">I’ve worked on infrastructure for large AI models since 2021. <span data-nosnippet>At ByteDance Seed, </span>I focus on faster inference and large-scale deployment of <strong>Seedance</strong> video generation models.</p>
+        <p>I’m the first author of <a href="#pipefusion">PipeFusion</a> (NeurIPS 2025), <a href="#xdit">xDiT</a> and <a href="#usp">Unified Sequence Parallelism (USP)</a>. In xDiT, we combined PipeFusion’s patch-level pipeline with sequence parallelism to speed up image and video generation across GPUs.</p>
+        <p class="background"><span data-nosnippet>I earned my PhD in computer science at Tsinghua University. I was a Principal Engineer at Tencent and spent over a year helping build a startup as a partner and CTO.</span></p>
       {% else %}
-        <p class="lead">我<span data-nosnippet>目前在 ByteDance&#160;Seed</span> 做 <strong>Seedance</strong>，专注于视频生成模型的推理加速与大规模部署。</p>
-        <p class="background"><span data-nosnippet>我曾在腾讯担任专家工程师。创业的一年多里，我作为合伙人兼 CTO，深度参与了公司的组建。</span>2021 年，我开始研究大模型基础设施，算是这个领域较早的参与者。<span data-nosnippet>我在清华大学计算机系获得博士学位。</span></p>
+        <p class="lead">我从 2021 年开始研究大模型基础设施，<span data-nosnippet>目前在 ByteDance Seed</span> 做 <strong>Seedance</strong> 视频生成模型的推理加速与大规模部署。</p>
+        <p>我是 <a href="#pipefusion">PipeFusion</a>（NeurIPS 2025）、<a href="#xdit">xDiT</a> 和<a href="#usp">统一序列并行（USP）</a>三篇论文的第一作者。在 xDiT 中，我们把 PipeFusion 的图像分块流水线与序列并行结合起来，用多张 GPU 加速图像和视频生成。</p>
+        <p class="background"><span data-nosnippet>我在清华大学计算机系获得博士学位，曾任腾讯专家工程师。创业的一年多里，我作为合伙人兼 CTO 参与了公司的组建。</span></p>
       {% endif %}
     </section>
 
-    <section id="projects" aria-label="{{ page.projects }}">
-      <p class="section-intro">{{ page.projects_intro }}</p>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">{{ page.contributions }}</h2>
+      {% if lang == "en" %}
+        <p><a href="{{ profile.wan }}">Wan2.1</a> and <a href="{{ profile.hunyuan }}">HunyuanVideo</a> use xDiT’s USP implementation for multi-GPU video generation. <a href="{{ profile.longvila }}">LongVILA</a> adopted the 2D attention code from my <a href="{{ profile.yunchang }}">YunChang</a> project. Google’s <a href="{{ profile.maxtext }}">MaxText</a> also supports USP for training on TPUs.</p>
+      {% else %}
+        <p><a href="{{ profile.wan }}">Wan2.1</a> 和 <a href="{{ profile.hunyuan }}">HunyuanVideo</a> 使用 xDiT 的 USP 做多卡视频生成。<a href="{{ profile.longvila }}">LongVILA</a> 采用了我在 <a href="{{ profile.yunchang }}">YunChang</a> 中开源的二维注意力实现。Google 的 <a href="{{ profile.maxtext }}">MaxText</a> 也支持在 TPU 上用 USP 训练长上下文模型。</p>
+      {% endif %}
       {% assign categories = "inference,training" | split: "," %}
       {% for category in categories %}
         <div class="project-row">
@@ -88,15 +100,15 @@
       </details>
     </section>
 
-    <section id="research" aria-label="{{ page.papers }}">
-      <p class="section-intro">{{ page.papers_intro }}</p>
+    <section id="research" aria-labelledby="papers-title">
+      <h2 id="papers-title">{{ page.papers }}</h2>
       <ul>
         {% for paper in site.data.papers %}
-          <li>
+          {% assign name = paper.title | split: ": " | first %}
+          <li id="{{ paper.project | default: name | downcase }}">
             <a class="paper" href="{{ paper.url }}" lang="en">
               <span>{{ paper.venue }} {{ paper.year }}</span>
-              {% assign name = paper.title | split: ": " | first %}
-              <strong><em>{{ name }}</em>{{ paper.title | remove_first: name }}</strong>
+              <strong>{% if paper.project %}<em>{{ paper.project }}</em> · {{ paper.title }}{% else %}<em>{{ name }}</em>{{ paper.title | remove_first: name }}{% endif %}</strong>
             </a>
           </li>
         {% endfor %}
@@ -106,9 +118,9 @@
     <aside id="contact">
       <p>{{ page.social }}</p>
       <div class="links">
-        <a href="https://github.com/feifeibear"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
-        <a href="{{ scholar }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
-        <a href="https://www.zhihu.com/people/feifeibear"><svg aria-hidden="true"><use href="#zhihu"/></svg>{% if lang == "en" %}Zhihu{% else %}知乎{% endif %}</a>
+        <a href="{{ profile.github }}" aria-label="GitHub @feifeibear"><svg aria-hidden="true"><use href="#github"/></svg>@feifeibear</a>
+        <a href="{{ profile.scholar }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+        <a href="{{ profile.zhihu }}"><svg aria-hidden="true"><use href="#zhihu"/></svg>{% if lang == "en" %}Zhihu{% else %}知乎{% endif %}</a>
       </div>
       <p>{% if lang == "en" %}Interested in jobs or collaborations in AI infrastructure? Get in touch by email.{% else %}如果你对 AI 基础设施方向的工作或合作感兴趣，欢迎来信。{% endif %}</p>
       <div class="address">

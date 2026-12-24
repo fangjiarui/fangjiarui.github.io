@@ -1,0 +1,33 @@
+---
+layout: null
+---
+{% assign profile = site.data.profile -%}
+# Jiarui Fang (方佳瑞)
+
+{% assign profiles = site.pages | where: "layout", "home" | sort: "lang" -%}
+{% for home in profiles -%}
+> {{ home.description }}
+{% endfor %}
+## Profiles
+
+- [English homepage]({{ '/' | absolute_url }})
+- [中文主页]({{ '/zh/' | absolute_url }})
+- [GitHub @feifeibear]({{ profile.github }})
+- [Google Scholar]({{ profile.scholar }})
+
+## Selected first-author papers
+
+{% for paper in site.data.papers -%}
+- [{{ paper.title }}]({{ paper.url }}) — Jiarui Fang, {{ paper.coauthors | join: ", " }}. {{ paper.venue }} {{ paper.year }}.{% if paper.preprint %} [Preprint]({{ paper.preprint }}){% endif %}
+{% endfor %}
+## Unified Sequence Parallelism (USP)
+
+- [Wan2.1]({{ profile.wan }}) and [HunyuanVideo]({{ profile.hunyuan }}) document multi-GPU video inference with xDiT and USP.
+- [LongVILA]({{ profile.longvila }}) credits [YunChang]({{ profile.yunchang }}) for its 2D attention implementation.
+- [Google MaxText]({{ profile.maxtext }}) documents USP for TPU training and cites the paper by Fang and Zhao.
+
+## Open-source contributions
+
+{% for project in site.data.projects -%}
+- [{{ project.name }}](https://github.com/{{ project.repo }}) — {{ project.en }}
+{% endfor -%}

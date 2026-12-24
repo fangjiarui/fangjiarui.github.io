@@ -17,7 +17,7 @@
 :root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body, h1, p, ul { margin: 0; }
+body, h1, h2, p, ul { margin: 0; }
 a { color: var(--ink); text-decoration: none; }
 button { color: inherit; border: 0; padding: 0; font: inherit; background: none; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
@@ -49,15 +49,16 @@ h1 {
 }
 h1 span { font-size: .55em; font-weight: 400; letter-spacing: 0; color: var(--quiet); margin-left: .25em; }
 p { text-wrap: pretty; }
-.background { margin-top: 12px; }
-@media (min-width: 661px) {
-  .background > span { display: block; }
-}
+h2 { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.intro p + p { margin-top: 12px; }
+.background { font-size: 15px; }
 .lead strong { color: var(--ink); font-weight: 650; }
 .lead [data-nosnippet] { white-space: nowrap; }
-html:lang(zh) p { text-wrap: balance; }
-main > * + * { margin-top: 24px; scroll-margin-top: 30px; }
-.section-intro { margin-bottom: 12px; }
+html:lang(zh) p { line-height: 1.9; }
+main > * + * { margin-top: 30px; scroll-margin-top: 30px; }
+#projects > p { margin-bottom: 14px; }
+#research li { scroll-margin-top: 25vh; }
+#research li:target { background: var(--tint); border-radius: 5px; }
 .project-row { gap: 6px; flex-wrap: wrap; }
 .project-row + .project-row { margin-top: 6px; }
 .category { width: 5em; }
@@ -106,14 +107,14 @@ ul { padding: 0; list-style: none; }
 .paper span { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--quiet); }
 .paper strong { font-weight: 400; color: var(--text); text-wrap: pretty; }
 .paper em { font-style: normal; color: var(--ink); }
-.paper em, .links a, .address button, .address a {
+main p a, .paper em, .links a, .address button, .address a {
   text-decoration: underline;
   text-decoration-color: var(--line);
   text-underline-offset: .26em;
   text-decoration-thickness: 1px;
 }
 .paper:hover strong { color: var(--ink); }
-.paper:hover em, .links a:hover, .address :is(button,a):hover { text-decoration-color: currentColor; }
+main p a:hover, .paper:hover em, .links a:hover, .address :is(button,a):hover { text-decoration-color: currentColor; }
 #contact::before, footer::before { content: ""; display: block; width: 48px; height: 1px; background: var(--line); margin: 36px auto 31px; }
 .links { gap: 5px 18px; flex-wrap: wrap; margin: 10px 0 18px; }
 .links a { gap: 5px; }

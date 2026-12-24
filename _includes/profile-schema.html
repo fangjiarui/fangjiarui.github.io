@@ -1,0 +1,37 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "{{ canonical }}#profile",
+  "url": "{{ canonical }}",
+  "inLanguage": "{{ page.lang }}",
+  "name": {{ heading | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "{{ root }}#person",
+    "name": {{ page.display_name | jsonify }},
+    "givenName": "Jiarui",
+    "familyName": "Fang",
+    "alternateName": [{{ page.other_name | jsonify }}, "feifeibear"],
+    "url": "{{ root }}",
+    "description": {{ page.description | jsonify }},
+    "sameAs": [{{ profile.github | jsonify }}, {{ profile.scholar | jsonify }}, {{ profile.zhihu | jsonify }}]
+  },
+  "mentions": [
+    {% for paper in site.data.papers %}
+    {
+      "@type": "ScholarlyArticle",
+      "@id": {{ paper.url | jsonify }},
+      "url": {{ paper.url | jsonify }},
+      "name": {{ paper.title | jsonify }},
+      "datePublished": "{{ paper.year }}",
+      {% if paper.preprint %}"sameAs": {{ paper.preprint | jsonify }},{% endif %}
+      "author": [
+        { "@id": "{{ root }}#person" }{% for author in paper.coauthors %},
+        { "@type": "Person", "name": {{ author | jsonify }} }{% endfor %}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

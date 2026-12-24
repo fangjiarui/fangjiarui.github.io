@@ -1,20 +1,27 @@
 - title: "PipeFusion: Patch-level Pipeline Parallelism for Diffusion Transformers Inference"
   venue: NeurIPS
   year: 2025
-  url: https://arxiv.org/abs/2405.14430
+  url: https://proceedings.neurips.cc/paper_files/paper/2025/hash/8da04a60948be713dc766f0c7e3a5b1f-Abstract-Conference.html
+  preprint: https://arxiv.org/abs/2405.14430
+  coauthors: [Jinzhe Pan, Aoyu Li, Xibo Sun, Jiannan Wang]
 - title: "xDiT: an Inference Engine for Diffusion Transformers (DiTs) with Massive Parallelism"
   venue: arXiv
   year: 2024
   url: https://arxiv.org/abs/2411.01738
+  coauthors: [Jinzhe Pan, Xibo Sun, Aoyu Li, Jiannan Wang]
 - title: "USP: A Unified Sequence Parallelism Approach for Long Context Generative AI"
   venue: arXiv
   year: 2024
   url: https://arxiv.org/abs/2405.07719
-- title: "PatrickStar: Parallel Training of Pre-Trained Models via Chunk-Based Dynamic Memory Management"
+  coauthors: [Shangchun Zhao]
+- title: "Parallel Training of Pre-Trained Models via Chunk-Based Dynamic Memory Management"
+  project: PatrickStar
   venue: IEEE TPDS
   year: 2023
   url: https://doi.org/10.1109/TPDS.2022.3219819
+  coauthors: [Zilin Zhu, Shenggui Li, Hui Su, Yang Yu, Jie Zhou, Yang You]
 - title: "TurboTransformers: An Efficient GPU Serving System for Transformer Models"
   venue: PPoPP
   year: 2021
   url: https://doi.org/10.1145/3437801.3441578
+  coauthors: [Yang Yu, Chengduo Zhao, Jie Zhou]
