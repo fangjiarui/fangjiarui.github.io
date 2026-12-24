@@ -6,3 +6,4 @@ wan: https://github.com/Wan-Video/Wan2.1#run-text-to-video-generation
 hunyuan: https://github.com/Tencent-Hunyuan/HunyuanVideo#-parallel-inference-on-multiple-gpus-by-xdit
 maxtext: https://maxtext.readthedocs.io/en/maxtext-v0.2.5/guides/optimization/sharding.html#context-parallelism-cp
 longvila: https://github.com/NVlabs/VILA/blob/main/longvila/README.md#acknowledgement
+wan_training: https://arxiv.org/html/2503.20314v1#S4.SS3.SSS2

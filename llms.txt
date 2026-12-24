@@ -22,8 +22,11 @@ layout: null
 {% endfor %}
 ## Unified Sequence Parallelism (USP)
 
+USP distributes attention across GPUs for video model training and inference.
+
+- [LongVILA]({{ profile.longvila }}) uses the 2D attention implementation from [YunChang]({{ profile.yunchang }}) for long-video training.
+- [Wan’s technical report, section 4.3.2]({{ profile.wan_training }}) cites USP and describes a similar combination of Ulysses and Ring Attention for video model training.
 - [Wan2.1]({{ profile.wan }}) and [HunyuanVideo]({{ profile.hunyuan }}) document multi-GPU video inference with xDiT and USP.
-- [LongVILA]({{ profile.longvila }}) credits [YunChang]({{ profile.yunchang }}) for its 2D attention implementation.
 - [Google MaxText]({{ profile.maxtext }}) documents USP for TPU training and cites the paper by Fang and Zhao.
 
 ## Open-source contributions
