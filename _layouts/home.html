@@ -58,13 +58,11 @@
       <h1 id="name">{{ page.display_name }} <span>{{ page.other_name }}</span></h1>
       {% if lang == "en" %}
         <p class="lead">I’ve worked on infrastructure for large AI models since 2021. <span data-nosnippet>At ByteDance Seed, </span>I focus on faster inference and large-scale deployment of <strong>Seedance</strong> video generation models.</p>
-        <p>I co-developed <a href="#usp">Unified Sequence Parallelism (USP)</a>, a building block for training video models. It spreads attention over multiple GPUs so models can process longer video sequences.</p>
-        <p>I started <a href="https://github.com/xdit-project/xDiT">xDiT</a>, an open-source inference engine that combines USP and <a href="#pipefusion">PipeFusion</a> (NeurIPS 2025) to accelerate image and video generation.</p>
+        <p>I started <a href="https://github.com/xdit-project/xDiT"><strong>xDiT</strong></a>, an open-source inference engine that accelerates image and video generation across GPUs. I developed two of its core techniques, <a href="#pipefusion">PipeFusion</a> (NeurIPS 2025) and <a href="#usp">Unified Sequence Parallelism (USP)</a>. USP is also a building block for training video models.</p>
         <p class="background"><span data-nosnippet>I earned my PhD in computer science at Tsinghua University. I was a Principal Engineer at Tencent and spent over a year helping build a startup as a partner and CTO.</span></p>
       {% else %}
         <p class="lead">我从 2021 年开始研究大模型基础设施，<span data-nosnippet>目前在 ByteDance Seed</span> 做 <strong>Seedance</strong> 视频生成模型的推理加速与大规模部署。</p>
-        <p>我和合作者提出的<a href="#usp">统一序列并行（USP）</a>是视频模型训练的基础组件之一。它把注意力计算分摊到多张 GPU 上，让模型在训练时能处理更长的视频序列。</p>
-        <p>我发起了 <a href="https://github.com/xdit-project/xDiT">xDiT</a> 开源项目。这个推理引擎结合了 USP 和 <a href="#pipefusion">PipeFusion</a>（NeurIPS 2025），用于加速图像和视频生成。</p>
+        <p>我发起了 <a href="https://github.com/xdit-project/xDiT"><strong>xDiT</strong></a> 开源项目，用多张 GPU 加速图像和视频生成。我提出的 <a href="#pipefusion">PipeFusion</a>（NeurIPS 2025）和<a href="#usp">统一序列并行（USP）</a>是这个推理引擎的两项核心技术。USP 也是视频模型训练的基础组件之一。</p>
         <p class="background"><span data-nosnippet>我在清华大学计算机系获得博士学位，曾任腾讯专家工程师。创业的一年多里，我作为合伙人兼 CTO 参与了公司的组建。</span></p>
       {% endif %}
     </section>
